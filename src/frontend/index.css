@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Fonts ─── */
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 1rem;
+
+    /* ─── ReBloom: Eco-minimal, warm sage, cream & forest ─── */
+
+    /* Backgrounds & surfaces */
+    --background: 0.97 0.012 95;          /* warm cream */
+    --card: 0.99 0.008 90;                /* near-white warm */
+    --popover: 0.99 0.008 90;
+    --sidebar: 0.97 0.012 95;
+
+    /* Foregrounds */
+    --foreground: 0.22 0.04 150;          /* deep forest green */
+    --card-foreground: 0.22 0.04 150;
+    --popover-foreground: 0.22 0.04 150;
+    --sidebar-foreground: 0.22 0.04 150;
+
+    /* Primary – sage green */
+    --primary: 0.52 0.1 155;
+    --primary-foreground: 0.99 0.005 90;
+
+    /* Secondary – warm parchment */
+    --secondary: 0.93 0.02 90;
+    --secondary-foreground: 0.22 0.04 150;
+
+    /* Muted */
+    --muted: 0.92 0.015 95;
+    --muted-foreground: 0.5 0.03 140;
+
+    /* Accent – terracotta warmth */
+    --accent: 0.87 0.05 75;
+    --accent-foreground: 0.22 0.04 150;
+
+    /* Destructive */
+    --destructive: 0.57 0.245 27.3;
+    --destructive-foreground: 0.99 0 0;
+
+    /* Borders & inputs */
+    --border: 0.88 0.025 110;
+    --input: 0.88 0.025 110;
+    --ring: 0.52 0.1 155;
+
+    /* Charts */
+    --chart-1: 0.52 0.1 155;
+    --chart-2: 0.65 0.14 145;
+    --chart-3: 0.72 0.1 90;
+    --chart-4: 0.46 0.09 200;
+    --chart-5: 0.63 0.13 50;
+
+    /* Sidebar tokens */
+    --sidebar-primary: 0.52 0.1 155;
+    --sidebar-primary-foreground: 0.99 0.005 90;
+    --sidebar-accent: 0.92 0.015 95;
+    --sidebar-accent-foreground: 0.22 0.04 150;
+    --sidebar-border: 0.88 0.025 110;
+    --sidebar-ring: 0.52 0.1 155;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Mobile app container */
+  #root {
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    background: oklch(0.9 0.02 100);
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100dvh;
+    background: oklch(var(--background));
+    position: relative;
+    overflow-x: hidden;
+    box-shadow: 0 0 60px oklch(0.3 0.05 140 / 0.12);
+  }
+}
+
+@layer utilities {
+  /* Before/After slider */
+  .before-after-clip {
+    clip-path: inset(0 50% 0 0);
+  }
+
+  /* Frosted glass card */
+  .glass-card {
+    background: oklch(var(--card) / 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  /* Subtle noise texture */
+  .noise-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  /* Leaf dot accent */
+  .leaf-accent {
+    position: relative;
+  }
+
+  .leaf-accent::before {
+    content: "🌿";
+    margin-right: 0.35rem;
+    font-size: 0.85em;
+  }
+
+  /* Scrollable content area above tab bar */
+  .page-scroll {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    height: calc(100dvh - 72px);
+  }
+
+  /* Gradient mesh background for landing */
+  .landing-gradient {
+    background: 
+      radial-gradient(ellipse 80% 60% at 20% 20%, oklch(0.7 0.12 150 / 0.3) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 70%, oklch(0.8 0.08 90 / 0.25) 0%, transparent 60%),
+      oklch(0.97 0.012 95);
+  }
+
+  /* Badge earned/unearned states */
+  .badge-earned {
+    @apply opacity-100;
+  }
+  .badge-unearned {
+    @apply opacity-30 grayscale;
+  }
+
+  /* Shimmer skeleton */
+  .skeleton-shimmer {
+    background: linear-gradient(
+      90deg,
+      oklch(var(--muted)) 0%,
+      oklch(0.96 0.01 95) 50%,
+      oklch(var(--muted)) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  /* Tab safe area */
+  .tab-bar-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
